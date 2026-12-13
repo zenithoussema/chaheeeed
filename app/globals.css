@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f5ede8;
+  --blush: #e8d5d1;
+  --card: #fffaf6;
+  --rosewood: #8d6e73;
+  --ink: #584347;
+  --muted: #927b7c;
+  --line: #e9deda;
+  --petal: #d9b4b9;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(232, 213, 209, 0.62), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, rgba(255, 250, 246, 0.9), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(232, 213, 209, 0.42), transparent 65%);
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(217, 180, 185, 0.55);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(141, 110, 115, 0.3);
+  border-radius: 999px;
+  border: 3px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(141, 110, 115, 0.5);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    -webkit-box-shadow: 0 0 0px 1000px var(--card) inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+@layer components {
+  .paper-card {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 35%),
+      var(--card);
+    border: 1px solid rgba(233, 222, 218, 0.95);
+    box-shadow:
+      0 22px 60px -34px rgba(88, 67, 71, 0.3),
+      0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  }
+
+  .paper-card-soft {
+    background: rgba(255, 250, 246, 0.72);
+    border: 1px solid rgba(233, 222, 218, 0.9);
+    backdrop-filter: blur(8px);
+  }
+
+  .input-soft {
+    @apply w-full rounded-2xl border border-line bg-card/70 px-4 py-3.5 text-[15px] text-ink outline-none transition-all duration-300 placeholder:text-muted/60;
+  }
+
+  .input-soft:focus {
+    @apply border-rosewood/45 bg-card ring-4 ring-blush/35;
+  }
+
+  .letter-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(233, 222, 218, 0.55) 31px,
+      rgba(233, 222, 218, 0.55) 32px
+    );
+    line-height: 32px;
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(120deg, #8d6e73 0%, #b98e94 55%, #8d6e73 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      to left,
+      transparent,
+      rgba(141, 110, 115, 0.25),
+      transparent
+    );
+  }
+
+  .blob-blush {
+    background: radial-gradient(
+      circle at center,
+      rgba(232, 213, 209, 0.75),
+      rgba(232, 213, 209, 0) 68%
+    );
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosewood/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+}
+
+@layer utilities {
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .text-shadow-soft {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes soft-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
